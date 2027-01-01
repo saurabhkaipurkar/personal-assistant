@@ -1,0 +1,507 @@
+/* White paper, near-black text and one blue, like the app itself. It loads nothing from other websites, not even a font. */
+
+:root {
+  color-scheme: light;
+  --ink: #16181a;
+  --soft: #5b6063;
+  --line: #dde0de;
+  --blue: #1f4fd8;
+  --tint: #f3f6fd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Segoe UI", Roboto, system-ui, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+header,
+main,
+footer {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+p,
+ul,
+dl {
+  margin: 0 0 1rem;
+}
+
+dd {
+  margin: 0;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+ul li {
+  margin-bottom: 0.5rem;
+}
+
+ul li::marker {
+  color: var(--blue);
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Top of the page */
+
+header {
+  padding-top: 1.75rem;
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.app svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.app rect {
+  fill: var(--blue);
+}
+
+.app circle {
+  fill: #fff;
+}
+
+.app path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.about {
+  max-width: 34rem;
+  margin: 0.75rem 0 1.75rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.facts {
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.facts div {
+  display: flex;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  flex: 0 0 6.5rem;
+  color: var(--soft);
+}
+
+.facts dd {
+  font-weight: 600;
+}
+
+/* The parts */
+
+main {
+  padding-top: 2rem;
+}
+
+.parts section {
+  padding-top: 3rem;
+  scroll-margin-top: -1.5rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h2 span {
+  margin-right: 0.375rem;
+  color: var(--blue);
+}
+
+h3,
+.row dt {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.row {
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.row p:last-child,
+.parts dl {
+  margin-bottom: 0;
+}
+
+.end {
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.panel {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--tint);
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+}
+
+.panel dl,
+.panel p:last-child {
+  margin-bottom: 0;
+}
+
+.panel .row {
+  border-color: #d5ddf3;
+}
+
+.panel .row:last-child {
+  padding-bottom: 0;
+}
+
+.parts .panel {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+/* Contents */
+
+nav {
+  padding-top: 2.5rem;
+}
+
+nav h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+nav ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: part;
+}
+
+nav li {
+  border-bottom: 1px solid var(--line);
+  counter-increment: part;
+}
+
+nav a {
+  display: flex;
+  padding: 0.5rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a::before {
+  flex: 0 0 2rem;
+  content: counter(part);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+/* What is kept on the phone. In a narrow window, each row becomes a small list. */
+
+table {
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: collapse;
+  line-height: 1.5;
+}
+
+thead {
+  display: none;
+}
+
+table,
+tbody,
+tr,
+td {
+  display: block;
+}
+
+tr {
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--line);
+}
+
+tbody tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+td {
+  color: var(--soft);
+}
+
+td strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+td[data-label] {
+  display: flex;
+  padding-top: 0.5rem;
+  color: var(--ink);
+}
+
+td[data-label]::before {
+  flex: 0 0 8.5rem;
+  content: attr(data-label);
+  color: var(--soft);
+}
+
+/* Bottom of the page */
+
+footer {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Wider than a phone: names on the left, explanations on the right */
+
+@media (min-width: 46rem) {
+  header {
+    padding-top: 2.5rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    column-gap: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts div {
+    display: block;
+    padding: 0.875rem 0;
+    border: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  h3,
+  .row dt {
+    margin: 0;
+  }
+
+  nav ol {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  nav li {
+    break-inside: avoid;
+  }
+
+  table {
+    display: table;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tbody {
+    display: table-row-group;
+  }
+
+  tr {
+    display: table-row;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th,
+  td,
+  td[data-label] {
+    display: table-cell;
+    padding: 0.875rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    padding: 0.625rem 1rem;
+    background: var(--tint);
+    font-weight: 600;
+  }
+
+  th:first-child {
+    width: 33%;
+  }
+
+  th:nth-child(3) {
+    width: 18%;
+  }
+
+  td[data-label]::before {
+    content: none;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Wide enough for the contents to stay in view beside the text */
+
+@media (min-width: 64rem) {
+  main {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+    padding-top: 3rem;
+  }
+
+  .short,
+  .parts {
+    grid-column: 2;
+  }
+
+  nav {
+    position: sticky;
+    top: 2rem;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 0;
+  }
+
+  nav ol {
+    columns: 1;
+  }
+
+  nav li {
+    border: 0;
+  }
+
+  nav a {
+    padding: 0.3125rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  nav a::before {
+    flex-basis: 1.75rem;
+  }
+
+  .parts p,
+  .parts ul {
+    max-width: 42rem;
+  }
+
+  .parts .end {
+    max-width: none;
+  }
+
+  /* Shows which part is on the screen. Older browsers leave this out. */
+  nav ol {
+    scroll-target-group: auto;
+  }
+
+  nav a:target-current {
+    color: var(--blue);
+    font-weight: 600;
+  }
+}
+
+/* On paper */
+
+@media print {
+  nav,
+  footer a {
+    display: none;
+  }
+
+  main {
+    display: block;
+  }
+
+  .row,
+  tr,
+  .panel {
+    break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+}
